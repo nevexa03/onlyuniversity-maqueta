@@ -461,6 +461,8 @@ def hero_bg_preload(soup, css):
 def rewrite_links(soup, rel):
     for tag, attr in (('a', 'href'), ('form', 'action'), ('link', 'href')):
         for el in soup.find_all(tag):
+            if tag == 'link' and 'canonical' in (el.get('rel') or []):
+                continue  # el canonical se queda absoluto (https://onlyuniversity.es/...), como en la web actual
             if el.get(attr):
                 kind = 'full' if tag == 'a' and '/wp-content/uploads/' in el[attr] else 'link'
                 el[attr] = fix_url(el[attr], rel, kind)
@@ -678,7 +680,7 @@ def main(only=None):
             open(os.path.join(ROOT, path, 'index.html'), 'w', encoding='utf-8').write(
                 '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Top destinos</title>'
                 '<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../top-destinos/">'
-                '<link rel="canonical" href="../top-destinos/"></head><body><a href="../top-destinos/">Top destinos</a></body></html>\n')
+                '<link rel="canonical" href="' + SITE + '/top-destinos/"></head><body><a href="../top-destinos/">Top destinos</a></body></html>\n')
             print('redirect', s)
             continue
         done.append(build_page(s))
