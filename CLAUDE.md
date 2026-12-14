@@ -4,6 +4,8 @@ Pablo es diseñador web freelance. Este repo es la **maqueta** de la nueva web d
 (agencia de viajes de fin de carrera de Elche, OCIOGRUPO INFINITY TRAVEL S.L.). Sustituye a la web actual en WordPress + Elementor
 (https://onlyuniversity.es), que carga muy lento (TTFB de 1 a 10 s, vídeo de portada de 7 MB).
 
+- Vista previa (GitHub Pages, repo `nevexa03/onlyuniversity-maqueta`): https://pablo.onlyuniversity.es (archivo `CNAME`).
+
 ## Reglas que no se rompen
 1. Mismo contenido y mismas URLs que la web actual (`top-destino/<slug>/`, entradas del blog en la raíz…), para no perder posicionamiento.
 2. La maqueta lleva `noindex` y `robots.txt` con `Disallow: /` (`NOINDEX = True` en `build.py`). Solo se quita al publicarla en onlyuniversity.es.
@@ -28,4 +30,4 @@ Pablo es diseñador web freelance. Este repo es la **maqueta** de la nueva web d
   contacto, gracias, blog con 15 entradas, 3 legales, 404). Lighthouse móvil 92–98, ordenador 100, accesibilidad 97–98.
 - Pendiente de confirmar con el cliente: precios (la web actual tiene precios distintos en la portada y en cada destino;
   se han usado los de cada destino), extras del crucero, dónde está la oficina hoy, servicio para recibir el formulario,
-  enlace al perfil de Google con la nota media, dominio de la vista previa.
+  enlace al perfil de Google con la nota media.
