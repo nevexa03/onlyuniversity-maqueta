@@ -4,7 +4,9 @@ Pablo es diseñador web freelance. Este repo es la **maqueta** de la nueva web d
 (agencia de viajes de fin de carrera de Elche, OCIOGRUPO INFINITY TRAVEL S.L.). Sustituye a la web actual en WordPress + Elementor
 (https://onlyuniversity.es), que carga muy lento (TTFB de 1 a 10 s, vídeo de portada de 7 MB).
 
-- Vista previa (GitHub Pages, repo `nevexa03/onlyuniversity-maqueta`): https://pablo.onlyuniversity.es (archivo `CNAME`).
+- Vista previa (GitHub Pages, repo `nevexa03/onlyuniversity-maqueta`): https://nevexa03.github.io/onlyuniversity-maqueta/
+  Dominio previsto: `pablo.onlyuniversity.es`. El archivo `CNAME` se quitó (14 dic 2026) hasta que exista el registro DNS
+  (CNAME `pablo` → `nevexa03.github.io`); al volver a ponerlo, GitHub redirige allí.
 
 ## Reglas que no se rompen
 1. Mismo contenido y mismas URLs que la web actual (`top-destino/<slug>/`, entradas del blog en la raíz…), para no perder posicionamiento.
