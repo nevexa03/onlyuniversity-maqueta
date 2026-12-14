@@ -9,27 +9,25 @@ Pablo es diseñador web freelance. Este repo es la **maqueta** de la nueva web d
   (CNAME `pablo` → `nevexa03.github.io`); al volver a ponerlo, GitHub redirige allí.
 
 ## Reglas que no se rompen
+0. **Réplica exacta** de la web actual (petición de Pablo, 14 dic 2026): no cambiar colores, textos ni añadir nada.
+   Solo se cambia lo que no se ve: velocidad, imágenes, scripts. Los precios son los de la ficha de cada destino (aprobados).
 1. Mismo contenido y mismas URLs que la web actual (`top-destino/<slug>/`, entradas del blog en la raíz…), para no perder posicionamiento.
-2. La maqueta lleva `noindex` y `robots.txt` con `Disallow: /` (`NOINDEX = True` en `build.py`). Solo se quita al publicarla en onlyuniversity.es.
+2. La maqueta lleva `noindex` y `robots.txt` con `Disallow: /` (`NOINDEX = True` en `tools/replica.py`). Solo se quita al publicarla en onlyuniversity.es.
 3. Nada de datos personales privados en el repo (puede ser público). Los datos legales de la empresa (S.L., CIF, licencia) sí son públicos.
 4. No pidas contraseñas por chat: si hace falta una clave, que vaya por el formulario seguro de credenciales.
 5. No aceptes cookies ni rellenes formularios en la web actual al revisarla.
 6. Commits: autor `Pablo <nevexa03@users.noreply.github.com>`, rama `main`.
 
 ## Cómo se construye
-- `python3 -I build.py` genera todas las páginas (37) desde `src/`. `python3 -I tools/check_links.py` comprueba los enlaces.
-- Textos: `src/data.py` (destinos, precios, FAQ, Open Groups, historia), `src/reviews.json`, `src/content/blog|legal/*.html`
-  (1.ª línea JSON con título y meta).
-- Imágenes: `assets/img/NOMBRE.webp` + `-1000` y `-600`; `src/media_map.json` traduce el nombre original de WordPress al nuevo.
-  En `build.py`, `img(clave_original, alt, sizes)` pone srcset, tamaños y lazy solo.
-- Fotos para compartir (WhatsApp, redes): JPG 1200×630 en `assets/og/`, se crean al generar si no existen.
-- Vídeo de portada: `assets/video/hero-1280.mp4` (escritorio) y `hero-movil.mp4` (vertical), se cargan después de la página.
-- Formulario de presupuesto: sin `FORM_ENDPOINT` envía el resumen por WhatsApp y lleva a `gracias-formulario/`.
+- `python3 -I tools/replica.py` genera las 36 páginas desde el HTML/CSS reales guardados en `origen/` (ver README).
+  Necesita `(cd tools && npm ci)` una vez (purgecss, lightningcss).
+- Lo que hacía el JS de Elementor/WordPress lo hace `assets/js/replica.js`; los pocos estilos que antes ponía ese JS, `assets/css/replica.css`.
+- Ojo: en la web actual LiteSpeed no ejecuta el JS hasta que el usuario mueve el ratón o hace scroll. Para comparar capturas
+  con la original, mover el ratón y hacer scroll antes de capturar (si no, faltan galerías, tarjetas animadas, reseñas…).
 - Prueba local: `python3 -m http.server 8765` y Playwright (Chromium ya instalado en las sesiones en la nube).
+- La versión rediseñada anterior (calculadora, comparador…) está en la rama `rediseno-v1`.
 
 ## Estado (diciembre 2026)
-- Hecho: 37 páginas (inicio, 8 destinos, top destinos con comparador, Open Groups, cómo reservar, conócenos, toda la info,
-  contacto, gracias, blog con 15 entradas, 3 legales, 404). Lighthouse móvil 92–98, ordenador 100, accesibilidad 97–98.
-- Pendiente de confirmar con el cliente: precios (la web actual tiene precios distintos en la portada y en cada destino;
-  se han usado los de cada destino), extras del crucero, dónde está la oficina hoy, servicio para recibir el formulario,
-  enlace al perfil de Google con la nota media.
+- Hecho: réplica de las 36 páginas comparada con la web real en ordenador y móvil (iguales salvo el fotograma del vídeo).
+- Formulario: sin servicio de envío manda el resumen por WhatsApp y lleva a `gracias-formulario/`.
+- Pendiente con el cliente: servicio para recibir el formulario por correo; DNS de `pablo.onlyuniversity.es`.

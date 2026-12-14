@@ -1,0 +1,10 @@
+{
+  "name": "onlyuniversity-replica-tools",
+  "private": true,
+  "description": "Herramientas para generar la réplica (tools/replica.py)",
+  "devDependencies": {
+    "lightningcss-cli": "1.33.0",
+    "purgecss": "6.0.0",
+    "swiper": "8.4.5"
+  }
+}

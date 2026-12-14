@@ -1,0 +1,31 @@
+/* Only University · lo poco que hacía el JS de WordPress y ahora hace CSS (mismo aspecto que la web actual) */
+
+/* Submenús del menú principal: se abren al pasar el ratón o con el teclado */
+.elementor-nav-menu--main .elementor-nav-menu li.menu-item-has-children{position:relative}
+.elementor-nav-menu--main .elementor-nav-menu li:hover>ul,
+.elementor-nav-menu--main .elementor-nav-menu li:focus-within>ul{display:block}
+.elementor-nav-menu--main .elementor-nav-menu ul{top:100%;left:0;z-index:20}
+.elementor-nav-menu--main .elementor-nav-menu ul ul{top:0;left:100%}
+/* Menú vertical del panel lateral: el submenú se abre al tocar */
+.elementor-nav-menu--layout-vertical .elementor-nav-menu ul.ou-open{display:block}
+.elementor-nav-menu--layout-vertical .elementor-nav-menu a.highlighted .sub-arrow svg{transform:rotate(180deg)}
+
+/* Reseñas de Google: el carrusel se mueve por desplazamiento */
+.ti-widget .ti-reviews-container-wrapper{scrollbar-width:none}
+.ti-widget .ti-reviews-container-wrapper::-webkit-scrollbar{display:none}
+.ti-widget .ti-read-more span{cursor:pointer}
+
+/* Vídeos de YouTube */
+.elementor-widget-video iframe.elementor-video{display:block;border:0}
+
+/* Visor de fotos (sustituye al lightbox de Elementor, mismo aspecto) */
+.ou-lb{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.87);user-select:none}
+.ou-lb.is-open{display:flex}
+.ou-lb img{max-width:85vw;max-height:85vh;object-fit:contain;box-shadow:0 0 30px rgba(0,0,0,.3),0 0 8px -5px rgba(0,0,0,.3)}
+.ou-lb button{position:absolute;background:none;border:0;color:#fff;opacity:.9;cursor:pointer;font:300 60px/1 Arial,sans-serif;padding:20px}
+.ou-lb button:hover,.ou-lb button:focus-visible{opacity:1}
+.ou-lb__close{top:0;right:0;font-size:40px!important}
+.ou-lb__prev{left:0;top:50%;transform:translateY(-50%)}
+.ou-lb__next{right:0;top:50%;transform:translateY(-50%)}
+.ou-lb__count{position:absolute;top:0;left:0;padding:22px;color:#fff;font:13px/1 Arial,sans-serif;opacity:.9}
+@media (max-width:767px){.ou-lb img{max-width:100vw}.ou-lb__prev,.ou-lb__next{font-size:40px!important}}
