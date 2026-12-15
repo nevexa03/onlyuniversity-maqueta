@@ -29,5 +29,9 @@ Pablo es diseñador web freelance. Este repo es la **maqueta** de la nueva web d
 
 ## Estado (diciembre 2026)
 - Hecho: réplica de las 36 páginas comparada con la web real en ordenador y móvil (iguales salvo el fotograma del vídeo).
+- SEO invisible (15 dic 2026, aprobado por Pablo): función `seo()` de `tools/replica.py`. Títulos largos acortados, descripciones
+  que faltaban, H1 en las 4 páginas sin él, textos alternativos, datos estructurados con «Only University» (antes «Marca»/«RechgoWeb»)
+  y fotos de la web nueva, `gracias-formulario/` fuera de Google. Comprobado: mismas cajas, fuentes y colores en las 35 páginas.
+  Los fallos de contraste de color que marca Lighthouse NO se tocan (cambiarían colores).
 - Formulario: sin servicio de envío manda el resumen por WhatsApp y lleva a `gracias-formulario/`.
 - Pendiente con el cliente: servicio para recibir el formulario por correo; DNS de `pablo.onlyuniversity.es`.

@@ -633,6 +633,205 @@ def precios(soup):
             t.string = PRECIOS[nombre]
 
 
+# ---------------------------------------------------------------- SEO invisible
+# Nada de esto se ve en la página: textos para Google (título de pestaña y descripción), datos estructurados,
+# textos alternativos de fotos y nombres accesibles de enlaces. Los textos visibles siguen siendo los de la web actual.
+TITULOS = {  # solo los que pasaban de ~65 caracteres o llevaban adornos (▷ ☀ >☀>)
+    'contacto/': 'Contacto | Only University, viajes fin de carrera',
+    'crucero-universitario-2019-una-experiencia-unica/': 'Crucero Universitario 2019 | Only University',
+    'las-5-mejores-discotecas-para-salir-por-alicante-en-verano/': 'Las 5 mejores discotecas de Alicante en verano',
+    'punta-cana-o-riviera-maya-que-destino-elegir-para-tu-viaje-fin-de-carrera/': 'Punta Cana o Riviera Maya: ¿cuál elegir? | Only University',
+    'open-groups/': 'Open Groups: viaja con otros universitarios | Only University',
+    'top-destino/crucero-universitario/': 'Crucero universitario por el Mediterráneo | Only University',
+    'top-destino/viaje-fin-carrera-islas-griegas/': 'Viaje fin de carrera Islas Griegas | Only University',
+    'top-destino/viaje-fin-carrera-malta/': 'Viaje fin de carrera Malta | Only University',
+    'top-destino/viaje-fin-carrera-punta-cana/': 'Viaje fin de carrera Punta Cana | Only University',
+    'top-destino/viaje-fin-carrera-riviera-maya/': 'Viaje fin de carrera Riviera Maya | Only University',
+    'top-destino/viaje-fin-carrera-tailandia/': 'Viaje fin de carrera Tailandia | Only University',
+}
+DESCRIPCIONES = {  # las que faltaban, eran de relleno («¡GRACIAS!», «Queda expresamente prohibido:») o pasaban de 160
+    '': 'Viajes de fin de carrera para universitarios. Organizamos vuestro viaje de estudios con financiación y plazos flexibles. ¡Pide presupuesto!',
+    '6-destinos-top-para-viajar-mientras-estudias/': 'La universidad es la mejor época para viajar: te damos 5 razones y 6 destinos top para aprovechar al máximo tus años de estudiante.',
+    'crucero-universitario-2019-una-experiencia-unica/': 'Así es el Crucero Universitario: una semana por el Mediterráneo con más de 1.000 universitarios, todo incluido, excursiones y fiestas a bordo.',
+    'crucero-universitario-2020/': 'Toda la información del Crucero Universitario 2020: fiesta a bordo, todo incluido y las ciudades más emblemáticas del Mediterráneo.',
+    'las-5-mejores-discotecas-para-salir-por-alicante-en-verano/': 'Las 5 mejores discotecas para salir por Alicante en verano: locales al aire libre, tardeo y fiesta hasta que salga el sol.',
+    'malta-el-viaje-universitario-mas-barato/': 'Malta, el viaje universitario más barato: 7 noches con pulsera todo incluido, playas de agua cristalina, discotecas y actividades.',
+    'punta-cana-o-riviera-maya-que-destino-elegir-para-tu-viaje-fin-de-carrera/': '¿Dudas entre Punta Cana y Riviera Maya para tu viaje fin de carrera? Te contamos qué tienen en común y en qué se diferencian.',
+    'viaje-universitario-a-punta-cana/': 'Viaje universitario a Punta Cana: hotel 5* con pulsera todo incluido, vuelo directo desde España, traslados, seguro médico y actividades.',
+    'viaje-universitario-a-riviera-maya/': 'Viaje universitario a Riviera Maya: resort 5* con pulsera todo incluido, playas paradisiacas, piscinas naturales y cultura maya.',
+    'que-hacer-si-te-pones-enfermo-en-punta-cana-riviera-maya-o-malta-protocolo-y-a-quien-avisar-primero/': 'Qué hacer si te pones enfermo en tu viaje fin de carrera a Punta Cana, Riviera Maya o Malta: a quién avisar primero y qué hospitales usar.',
+    'roaming-y-conexion-a-internet-en-malta-punta-cana-y-riviera-maya-como-no-quedarte-sin-datos/': 'Roaming, eSIM o wifi del hotel: qué compensa en tu viaje fin de carrera a Malta, Punta Cana o Riviera Maya para no quedarte sin datos.',
+    'aviso-legal/': 'Aviso legal de Only University (OCIOGRUPO INFINITY TRAVEL S.L.): datos identificativos y condiciones de uso de onlyuniversity.es.',
+    'blog/': 'Blog de Only University: guías, consejos y destinos para organizar tu viaje fin de carrera a Punta Cana, Riviera Maya, Malta y más.',
+    'politica-privacidad/': 'Política de privacidad de Only University: quién trata tus datos, con qué finalidad y cómo ejercer tus derechos.',
+}
+SIN_INDEXAR = {'gracias-formulario/'}  # la página de «gracias» del formulario no debe salir en Google
+PRIMER_H1 = {'aviso-legal/', 'politica-privacidad/', 'politica-de-cookies/', 'top-destinos/'}  # no tenían H1
+DESTINOS_ALT = {'punta-cana': 'Punta Cana', 'riviera-maya': 'Riviera Maya', 'malta': 'Malta', 'cuba': 'Cuba',
+                'tailandia': 'Tailandia', 'tenerife': 'Tenerife'}
+EMPRESA = {
+    '@type': 'Organization', '@id': SITE + '/#organization', 'name': 'Only University',
+    'legalName': 'OCIOGRUPO INFINITY TRAVEL S.L.', 'taxID': 'B26621565', 'url': SITE + '/',
+    'email': 'info@onlyuniversity.es', 'telephone': '+34 691 395 742',
+    'address': {'@type': 'PostalAddress', 'streetAddress': 'Avda. Comunitat Valenciana 53, 7-2', 'postalCode': '03201',
+                'addressLocality': 'Elche', 'addressRegion': 'Alicante', 'addressCountry': 'ES'},
+    'sameAs': ['https://www.instagram.com/onlyuniversity/', 'https://www.tiktok.com/@only_university',
+               'https://www.youtube.com/channel/UCQtXW2g7dRc-jrLkgstJ9SA'],
+}
+
+ALT_BASURA = re.compile(r'ChatGPT Image|^IMG_|^PXL_|^Copia de|\(\d+\)|_\d{3,}|^[a-z0-9]+(-[a-z0-9]+)+-\d+$')
+
+
+def alt_foto(src):
+    """Texto alternativo a partir del nombre de la foto (los nombres ya describen lo que sale). '' = decorativa."""
+    n = re.sub(r'(-\d{3,4})?\.webp$', '', os.path.basename(src))
+    n = re.sub(r'-\d{2}$', '', n)
+    if n in ('o-logo', 'logo-only-university'):
+        return 'Only University'
+    for k, v in DESTINOS_ALT.items():
+        if n == 'viaje-fin-de-carrera-' + k:
+            return f'Viaje fin de carrera a {v}'
+    return {
+        'viaje-fin-de-carrera-only-university': 'Grupo de universitarios en su viaje fin de carrera con Only University',
+        'viaje-fin-de-carrera-blog': 'Viaje fin de carrera con Only University',
+        'crucero-universitario-mediterraneo': 'Crucero universitario por el Mediterráneo',
+        'crucero-islas-griegas-fin-de-carrera': 'Crucero fin de carrera por las Islas Griegas',
+        'only-university-equipo': 'Universitarios viajando con Only University',
+        'sello-el-mejor-viaje-de-tu-vida': 'El mejor viaje de tu vida',
+        'mapa-elche-alicante': 'Mapa de España con Only University en Elche (Alicante)',
+        'papeletas-rifa-viaje-fin-de-carrera': 'Papeletas de rifa para financiar el viaje fin de carrera',
+        'colonias-merchandising-financiacion': 'Colonias para vender y financiar el viaje fin de carrera',
+    }.get(n, '')  # pinceladas, flechas, dibujos e iconos junto a un texto: decorativos, alt vacío es lo correcto
+
+
+def img_size(web):
+    """Ancho y alto de una imagen de assets/img a partir de su URL pública."""
+    f = os.path.join(IMG, web.rsplit('/assets/img/', 1)[-1])
+    if os.path.exists(f):
+        with Image.open(f) as im:
+            return im.size
+    return None
+
+
+def seo(soup, path):
+    head = soup.head
+    title = soup.title
+    old_title = title.get_text(strip=True)
+    new_title = TITULOS.get(path, old_title)
+    title.string = new_title
+    desc = head.find('meta', attrs={'name': 'description'})
+    if path in DESCRIPCIONES:
+        if not desc:
+            desc = soup.new_tag('meta', attrs={'name': 'description'})
+            title.insert_after(desc)
+        desc['content'] = DESCRIPCIONES[path]
+    d = desc['content'] if desc else ''
+    if path in SIN_INDEXAR and not NOINDEX:
+        head.find('meta', attrs={'name': 'robots'})['content'] = 'noindex, follow'
+
+    def meta(attr, key, value, after=None):
+        m = head.find('meta', attrs={attr: key})
+        if value is None:
+            if m:
+                m.decompose()
+            return
+        if not m:
+            m = soup.new_tag('meta', attrs={attr: key})
+            (after or head.find('meta', attrs={'property': 'og:title'}) or title).insert_after(m)
+        m['content'] = value
+    for attr, key in (('property', 'og:title'), ('name', 'twitter:title')):
+        m = head.find('meta', attrs={attr: key})
+        if m and m.get('content') == old_title:
+            m['content'] = new_title
+    if d:
+        meta('property', 'og:description', d)
+        meta('name', 'twitter:description', d, head.find('meta', attrs={'name': 'twitter:title'}))
+    meta('property', 'og:site_name', 'Only University')
+    sec = head.find('meta', attrs={'property': 'article:section'})
+    if sec and sec.get('content') == 'Uncategorized':
+        sec.decompose()
+    og = head.find('meta', attrs={'property': 'og:image'})
+    size = img_size(og['content']) if og else None
+    if size:
+        meta('property', 'og:image:width', str(size[0]))
+        meta('property', 'og:image:height', str(size[1]))
+    if head.find('meta', attrs={'name': 'twitter:data1'}):
+        meta('name', 'twitter:data1', 'Only University')
+    main = soup.select_one('[data-elementor-type=wp-page], [data-elementor-type=single-post]')
+    if head.find('meta', attrs={'name': 'twitter:data2'}) and main:
+        mins = max(1, round(len(re.findall(r'\w+', main.get_text(' '))) / 200))
+        meta('name', 'twitter:data2', f'{mins} minuto' + ('s' if mins > 1 else ''))
+
+    # datos estructurados: los de Rank Math decían «Marca», autor «RechgoWeb» con enlace «#» y fotos de wp-content
+    ld_old = head.find('script', type='application/ld+json')
+    graph = json.loads(ld_old.string).get('@graph', []) if ld_old and ld_old.string else []
+    types = {str(e.get('@type')) for e in graph}
+    page_ld = next((e for e in graph if e.get('@type') == 'WebPage'), {})
+    url = SITE + '/' + path
+    img = og['content'] if og else None
+    org = dict(EMPRESA)
+    if os.path.exists(os.path.join(IMG, 'logo-only-university.webp')):
+        org['logo'] = {'@type': 'ImageObject', 'url': SITE + '/assets/img/logo-only-university.webp', 'width': 400, 'height': 400}
+    kind = {'blog/': 'CollectionPage', 'contacto/': 'ContactPage', 'conocenos/': 'AboutPage'}.get(path, 'WebPage')
+    webpage = {'@type': kind, '@id': url + '#webpage', 'url': url, 'name': new_title, 'inLanguage': 'es',
+               'isPartOf': {'@id': SITE + '/#website'}, 'about': {'@id': SITE + '/#organization'}}
+    if d:
+        webpage['description'] = d
+    for k in ('datePublished', 'dateModified'):
+        if page_ld.get(k):
+            webpage[k] = page_ld[k]
+    if img:
+        im = {'@type': 'ImageObject', 'url': img}
+        if size:
+            im.update(width=size[0], height=size[1])
+        webpage['primaryImageOfPage'] = im
+    new = [org, {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'Only University',
+                 'inLanguage': 'es', 'publisher': {'@id': SITE + '/#organization'}}, webpage]
+    if 'BlogPosting' in types:
+        h1 = soup.find('h1')
+        post = {'@type': 'BlogPosting', '@id': url + '#article', 'headline': (h1.get_text(' ', strip=True) if h1 else new_title)[:110],
+                'mainEntityOfPage': {'@id': url + '#webpage'}, 'author': {'@id': SITE + '/#organization'},
+                'publisher': {'@id': SITE + '/#organization'}, 'inLanguage': 'es'}
+        if d:
+            post['description'] = d
+        if img:
+            post['image'] = webpage['primaryImageOfPage']
+        for k in ('datePublished', 'dateModified'):
+            if page_ld.get(k):
+                post[k] = page_ld[k]
+        new.append(post)
+    if ld_old:
+        ld_old.string = json.dumps({'@context': 'https://schema.org', '@graph': new}, ensure_ascii=False, separators=(',', ':'))
+
+    # cuerpo: solo atributos que no se ven
+    if path in PRIMER_H1 and not soup.find('h1') and main:
+        h = main.select_one('h2.elementor-heading-title')
+        if h:
+            h.name = 'h1'
+    for i in soup.find_all('img'):
+        # vacío, o el nombre del archivo de la cámara/móvil («IMG_8792», «PXL_2024…», «1 (4)», «ChatGPT Image…»)
+        if not i.get('alt') or ALT_BASURA.search(i['alt']):
+            i['alt'] = alt_foto(i.get('src', ''))
+    for a in soup.find_all('a', href=True):
+        if a.get_text(strip=True) or a.get('aria-label') or any(im.get('alt') for im in a.find_all('img')):
+            continue
+        if 'whatsapp.com' in a['href']:
+            a['aria-label'] = 'WhatsApp'
+        elif 'off_canvas' in urllib.parse.unquote(a['href']):
+            a['aria-label'] = 'Menú'
+        elif 'e-gallery-item' in (a.get('class') or []):
+            a['aria-label'] = 'Ampliar foto'
+    for v in soup.find_all('video', attrs={'role': 'presentation'}):
+        del v['role']
+        v['aria-hidden'] = 'true'
+    for c in soup.select('.elementor-loop-container[role=list]'):
+        if any(ch.name == 'a' or ch.get('role') != 'listitem' for ch in c.find_all(True, recursive=False)):
+            del c['role']  # sus hijos no son elementos de lista: el rol estaba mal puesto
+    skip = soup.select_one('a.skip-link[href="#content"]')
+    if skip and not soup.find(id='content') and main and not main.get('id'):
+        main['id'] = 'content'
+
+
 def build_page(stem):
     path = out_path(stem)
     rel = rel_prefix(path)
@@ -645,6 +844,7 @@ def build_page(stem):
     clean_head(soup, rel, path)
     rewrite_imgs(soup, rel)
     tune_imgs(soup)
+    seo(soup, path)
     rewrite_links(soup, rel)
     has_swiper = bool(soup.select('.swiper'))
     css_name = (path.strip('/').replace('/', '--') or 'inicio') + '.css'
@@ -705,8 +905,10 @@ def extras():
         if rp.split(os.sep)[0] in ('assets', 'origen', 'tools', 'src', '_origen', '.git', 'node_modules'):
             dn[:] = []
             continue
-        if 'index.html' in fn and 'http-equiv="refresh"' not in open(os.path.join(dp, 'index.html'), encoding='utf-8').read(3000):
-            urls.append('' if rp == '.' else rp.replace(os.sep, '/') + '/')
+        u = '' if rp == '.' else rp.replace(os.sep, '/') + '/'
+        if 'index.html' in fn and u not in SIN_INDEXAR \
+                and 'http-equiv="refresh"' not in open(os.path.join(dp, 'index.html'), encoding='utf-8').read(3000):
+            urls.append(u)
     urls.sort(key=lambda u: (u != '', u))
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
